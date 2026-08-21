@@ -37,26 +37,41 @@ class TeacherSerializer(serializers.ModelSerializer):
         model = Teacher
         fields = '__all__'
 
-class CourseSerializer(serializers.ModelSerializer):
-
-    class Meta:
-        model = Course
-        fields = '__all__'
 class EnrollmentSerializer(serializers.ModelSerializer):
-    
 
     class Meta:
         model = Enrollment
         fields = '__all__'
+
 class StudentSerializer(serializers.ModelSerializer):
     enrollments = EnrollmentSerializer(many=True, read_only=True)
+
     class Meta:
         model = Student
         fields = ['id', 'name', 'email', 'phone_number', 'date_of_birth', 'is_active', 'enrollments']
+
+class CourseSerializer(serializers.ModelSerializer):
+    teacher_detail = TeacherSerializer(source='teacher', read_only=True)
+    student_details = StudentSerializer(source='students', many=True, read_only=True)
+    teacher_name = serializers.CharField(source='teacher.name', read_only=True)
+
+    class Meta:
+        model = Course
+        fields = [
+            'id',
+            'name',
+            'description',
+            'teacher',
+            'students',
+            'is_active',
+            'teacher_detail',
+            'student_details',
+            'teacher_name',
+        ]
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
-        fields = ['all']
+        fields = '__all__'
 class LessonSerializer(serializers.ModelSerializer):
     class Meta:
         model = Lesson

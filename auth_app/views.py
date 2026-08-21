@@ -14,7 +14,9 @@ class RegistrationViewSet(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = RegistrationSerializer
 
-class LoginView(APIView):
+class LoginView(generics.CreateAPIView):
+    serializer_class = LoginSerializer
+
     """Login view using phone and password."""
 
     def post(self, request):
